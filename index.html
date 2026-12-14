@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wedding invitation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        --wine: #772f43;
+        --gold: #b3874f;
+        color: var(--wine);
+        background: #f7eddf;
+        font:
+          19px/1.5 Georgia,
+          serif;
+        text-align: center;
+      }
+      button,
+      a {
+        cursor: pointer;
+        background: var(--wine);
+        color: white;
+        border: 0;
+        border-radius: 40px;
+        padding: 14px 24px;
+        font: 600 14px system-ui;
+        text-decoration: none;
+        display: inline-block;
+        margin: 4px;
+      }
+      button:hover,
+      a:hover {
+        filter: brightness(1.17);
+      }
+      nav {
+        position: absolute;
+        top: 15px;
+        right: 14px;
+        z-index: 3;
+      }
+      nav button {
+        background: #fffcf2;
+        color: var(--wine);
+        border: 1px solid #c9a87d;
+        padding: 10px 16px;
+      }
+      header,
+      section {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: 82px 22px;
+        background: radial-gradient(ellipse, #fffdf6 22%, #f9efe2 65%, #ecd4c6);
+      }
+      header:after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid var(--gold);
+        outline: 1px solid #bd985e88;
+        outline-offset: 5px;
+        pointer-events: none;
+      }
+      .flower {
+        position: absolute;
+        width: min(43vw, 550px);
+        left: -3%;
+        top: -3%;
+        pointer-events: none;
+      }
+      .other {
+        transform: rotate(180deg);
+        inset: auto -3% -3% auto;
+      }
+      article {
+        position: relative;
+        width: min(100%, 600px);
+        z-index: 1;
+        overflow-wrap: anywhere;
+      }
+      small {
+        display: block;
+        font: 600 11px/2 system-ui;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+      h1,
+      h2 {
+        font-weight: 400;
+        margin: 18px 0;
+        line-height: 1.04;
+      }
+      h1 {
+        font-size: clamp(48px, 7vw, 94px);
+        font-style: italic;
+        letter-spacing: -2px;
+      }
+      h2 {
+        font-size: 44px;
+      }
+      em {
+        display: block;
+        font-size: 36px;
+        color: var(--gold);
+      }
+      p {
+        margin: 18px auto;
+        max-width: 440px;
+      }
+      b {
+        color: var(--gold);
+        font-weight: 400;
+      }
+      hr {
+        border: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        height: 1px;
+        width: 200px;
+        margin: 25px auto;
+      }
+      section {
+        min-height: 65svh;
+        border-top: 1px solid #cca976;
+        background: #fffbf4;
+      }
+      section:nth-child(odd) {
+        background: var(--wine);
+        color: #fff5df;
+      }
+      section:nth-child(odd) a,
+      section:nth-child(odd) button {
+        background: #fff5df;
+        color: var(--wine);
+      }
+      #clock {
+        font-size: clamp(25px, 5vw, 52px);
+        font-variant-numeric: tabular-nums;
+      }
+      dialog {
+        color: #592637;
+        border: none;
+        border-radius: 18px;
+        width: min(94vw, 580px);
+        background: #fffaf2;
+        text-align: left;
+        padding: 22px;
+      }
+      dialog::backdrop {
+        background: #351b2599;
+      }
+      label {
+        display: block;
+        font: 600 14px system-ui;
+        margin: 13px 0;
+      }
+      input,
+      textarea,
+      select {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d6beac;
+        border-radius: 7px;
+        font: 16px system-ui;
+        margin-top: 5px;
+      }
+      input[type="checkbox"] {
+        display: inline;
+        width: auto;
+      }
+      fieldset {
+        margin: 16px 0;
+        border: 1px solid #d6beac;
+        border-radius: 12px;
+        min-width: 0;
+      }
+      footer {
+        position: sticky;
+        bottom: -22px;
+        background: #fffaf2;
+        padding: 9px 0;
+      }
+      footer button {
+        padding: 12px;
+      }
+      #seal {
+        margin: 16px auto 0;
+        display: block;
+        box-shadow: 0 6px 22px #77324527;
+      }
+      header.open {
+        animation: lift 0.65s both;
+      }
+      @keyframes lift {
+        to {
+          opacity: 0;
+          transform: translateY(-40px);
+        }
+      }
+      [dir="rtl"] small {
+        letter-spacing: 0;
+        font-size: 16px;
+      }
+      @media (max-width: 650px) {
+        .flower {
+          width: 62vw;
+        }
+        header {
+          padding: 130px 25px;
+        }
+        h1 {
+          font-size: 54px;
+        }
+        body {
+          font-size: 17px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      @media print {
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        nav,
+        button,
+        #seal,
+        dialog,
+        #clock,
+        section hr,
+        section p:empty {
+          display: none !important;
+        }
+        body {
+          font:
+            15px/1.32 Georgia,
+            serif;
+          background: white;
+        }
+        main {
+          border: 1px solid var(--gold);
+          padding: 4px;
+        }
+        header,
+        section {
+          min-height: 0;
+          padding: 12px 10px;
+          break-inside: avoid;
+          background: #fffaf3 !important;
+          color: var(--wine) !important;
+        }
+        header {
+          padding: 22px 0;
+        }
+        header:after {
+          inset: 8px;
+        }
+        .flower {
+          width: 25%;
+        }
+        h1 {
+          font-size: 42px;
+          letter-spacing: 0;
+          margin: 7px 0;
+        }
+        em {
+          display: inline;
+          font-size: 23px;
+          margin: 0 9px;
+        }
+        header hr {
+          margin: 7px auto;
+        }
+        header hr:last-of-type {
+          display: none;
+        }
+        section h2 {
+          font-size: 26px;
+          margin: 3px 0;
+        }
+        section p {
+          margin: 5px auto;
+          max-width: 580px;
+        }
+        section small {
+          font-size: 10px;
+          line-height: 1.4;
+        }
+        section:nth-of-type(n + 2):not(:last-child) small:first-child {
+          display: none;
+        }
+        section a,
+        section:nth-child(odd) a {
+          background: transparent !important;
+          color: #135b88 !important;
+          font:
+            600 14px Arial,
+            sans-serif;
+          text-decoration: underline;
+          padding: 2px 5px;
+          margin: 1px;
+        }
+        section:last-child h2 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script id="data" type="application/json">
+      {
+        "g": "Azam Iqbal",
+        "b": "Alneesa",
+        "family": "",
+        "who": "",
+        "note": "With the blessings of Allah Almighty, we invite you and your family to celebrate our wedding.",
+        "urdu": "اللہ تعالیٰ کے فضل و کرم سے ہم آپ کو اپنی شادی کی تقریب میں شرکت کی دعوت دیتے ہیں۔",
+        "phone": "",
+        "color": "#772f43",
+        "events": [
+          {
+            "name": "Mehandi",
+            "place": "Mubarak Marriage Hall",
+            "address": "LDA Sports Complex, Tajpura",
+            "map": "https://www.google.com/maps/place/Mubarak+marriage+hall/data=!4m2!3m1!1s0x0:0xc9cb58ed7013f6db?sa=X&ved=1t:2428&ictx=111",
+            "on": true,
+            "date": "2027-01-07",
+            "time": "19:00",
+            "end": "21:45",
+            "program": ""
+          },
+          {
+            "name": "Barat",
+            "place": "Rehman Event Garden Marquee",
+            "address": "Rehman Centre-II, DHA Phase 5, M Block, Ring Road Service Lane, Lahore Cantt",
+            "map": "https://www.google.com/maps/dir/31.476432,74.445414/Rehman+Event+Garden+Marquee,+FC6G%2B6H,+Natha+Singh+Wala,+Lahore,+Pakistan/@31.4617398,74.422898,16.3z/data=!4m17!1m7!3m6!1s0x3919090064a77e0d:0xdf681f1b23dde101!2sRehman+Event+Garden+Marquee!8m2!3d31.4602439!4d74.4263676!16s%2Fg%2F11wpyt15fd!4m8!1m1!4e1!1m5!1m1!1s0x3919090064a77e0d:0xdf681f1b23dde101!2m2!1d74.4263676!2d31.4602439?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+            "on": true,
+            "date": "2027-01-08",
+            "time": "18:00",
+            "end": "21:45",
+            "program": ""
+          },
+          {
+            "name": "Walima",
+            "place": "Tanveer Palace",
+            "address": "Main Harbanspura Rd, Aziz Bhatti Town, Lahore, Pakistan",
+            "map": "https://google.com/maps/place/tanveer+marriage+hall+lahore/data=!4m2!3m1!1s0x39190f339ee9d947:0xed9aef2dccc3e2c2?sa=X&ved=1t:242&ictx=111",
+            "on": true,
+            "date": "2027-01-09",
+            "time": "18:00",
+            "end": "21:45",
+            "program": ""
+          }
+        ]
+      }
+    </script>
+    <nav><button id="lang">اردو</button></nav>
+    <main></main>
+    <dialog id="panel"></dialog>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        source = "<!doctype html>" + document.documentElement.outerHTML,
+        guest = JSON.parse($("#data").textContent),
+        panel = $("#panel");
+      let d = guest;
+      if (!guest)
+        try {
+          d = JSON.parse(localStorage.gulJan27) || {
+            ...d,
+            ...JSON.parse(localStorage.gulCard || "{}"),
+            events: d.events,
+          };
+        } catch {}
+      const esc = (x) =>
+          String(x ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;"),
+        tr = (a, b) => (d.u ? b : a);
+      const repeat = (n, f) =>
+        Array.from({ length: n }, (_, i) => f(i)).join("");
+      function flowers(cls) {
+        return (
+          '<svg aria-hidden="true" class="flower ' +
+          cls +
+          '" viewBox="0 0 500 450">' +
+          repeat(
+            8,
+            (i) =>
+              '<g transform="translate(45 40) rotate(' +
+              (i * 14 - 10) +
+              ") scale(" +
+              (1 - i * 0.046) +
+              ')"><path d="M0 0 Q220 10 428 90" stroke="#a58651" stroke-width="2" fill="none"/>' +
+              repeat(
+                12,
+                (j) =>
+                  '<path transform="translate(' +
+                  (35 + j * 32) +
+                  " " +
+                  (j * j * 0.55 + j * 1.5) +
+                  ") rotate(" +
+                  (j % 2 ? 55 : -28) +
+                  ')" d="M0 0Q30 -24 67 0Q38 19 0 0" fill="' +
+                  ["#889680", "#b5b895", "#657968", "#c19b63"][j % 4] +
+                  '" opacity=".86"/>',
+              ) +
+              "</g>",
+          ) +
+          [
+            [90, 105, 1.2],
+            [228, 65, 0.85],
+            [58, 235, 0.8],
+            [165, 173, 0.66],
+            [315, 103, 0.46],
+            [115, 302, 0.38],
+          ]
+            .map(
+              ([x, y, s], i) =>
+                '<g transform="translate(' +
+                x +
+                " " +
+                y +
+                ") scale(" +
+                s +
+                ')">' +
+                repeat(
+                  36,
+                  (j) =>
+                    '<path transform="rotate(' +
+                    j * 137 +
+                    ") scale(" +
+                    (1 - j / 42) +
+                    ')" d="M0 9C-87 -36 -48 -92 -14 -83Q22 -98 42 -61Q61 -27 0 9" fill="hsl(' +
+                    (i % 2 ? 12 : 345) +
+                    " 52% " +
+                    ((i % 2 ? 95 : 82) - j * 1.18) +
+                    '%)" stroke="#fff2de" stroke-width="1.4"/>',
+                ) +
+                '<circle r="6" fill="#d8a25b"/></g>',
+            )
+            .join("") +
+          "</svg>"
+        );
+      }
+      let timer;
+      function render() {
+        document.title = d.g + " & " + d.b + " · Wedding";
+        document.body.style.setProperty("--wine", d.color);
+        document.documentElement.lang = d.u ? "ur" : "en";
+        document.documentElement.dir = d.u ? "rtl" : "ltr";
+        $("#lang").textContent = tr("اردو", "English");
+        const events = d.events.filter((e) => e.on),
+          section = (x) => "<section><article>" + x + "</article></section>",
+          names = esc(d.g) + " &amp; " + esc(d.b);
+        $("main").innerHTML =
+          "<header>" +
+          flowers("") +
+          flowers("other") +
+          '<article><div style="font-size:25px">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div><hr><small>' +
+          tr("The wedding of", "دعوتِ شادی") +
+          "</small><h1>" +
+          esc(d.g) +
+          "<em>― &amp; ―</em>" +
+          esc(d.b) +
+          "</h1><hr>" +
+          esc(d.who) +
+          '<button id="seal">✉　' +
+          tr("Open invitation", "دعوت نامہ کھولیں") +
+          "</button></article></header>" +
+          section(
+            "<h2>وَخَلَقْنَاكُمْ أَزْوَاجًا</h2>" +
+              tr(
+                "“And We created you in pairs.”",
+                "اور ہم نے تمہیں جوڑوں میں پیدا کیا۔",
+              ) +
+              "<small>" +
+              tr("An-Naba", "النبأ") +
+              " · 78:8</small><hr><p>" +
+              esc(d.u ? d.urdu : d.note) +
+              "</p>" +
+              esc(d.family) +
+              '<div id="clock"></div>',
+          ) +
+          events
+            .map((e, i) => {
+              let day = e.date
+                ? new Date(e.date + "T12:00:00").toLocaleDateString(
+                    d.u ? "ur-PK" : "en-GB",
+                    {
+                      weekday: "long",
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    },
+                  )
+                : tr("Date to be announced", "تاریخ کا اعلان بعد میں ہوگا");
+              let fmt = (t) =>
+                t
+                  ? new Date("2000-01-01T" + t).toLocaleTimeString("en-US", {
+                      hour: "numeric",
+                      minute: "2-digit",
+                    })
+                  : "";
+              let time = [e.time, e.end].filter(Boolean).map(fmt).join(" – ");
+              let map = /^https?:\/\//i.test(e.map)
+                ? e.map
+                : e.place
+                  ? "https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(e.place)
+                  : "";
+              return section(
+                "<small>✦　0" +
+                  (i + 1) +
+                  "　✦</small><h2>" +
+                  esc(
+                    d.u
+                      ? {
+                          Barat: "بارات",
+                          Walima: "ولیمہ",
+                          Nikkah: "نکاح",
+                          Mehandi: "مہندی",
+                          Mehndi: "مہندی",
+                        }[e.name] || e.name
+                      : e.name,
+                  ) +
+                  "</h2><hr><p>" +
+                  day +
+                  "<br><strong dir=ltr>" +
+                  time +
+                  '</strong></p><p style="white-space:pre-line">' +
+                  esc(e.program) +
+                  "</p><small>" +
+                  tr("Venue", "مقام") +
+                  "</small><p><strong>" +
+                  esc(e.place) +
+                  "</strong><br>" +
+                  esc(e.address) +
+                  "</p>" +
+                  (map
+                    ? '<a target="_blank" rel="noopener" href="' +
+                      esc(map) +
+                      '">' +
+                      tr("View on Google Maps", "راستہ دیکھیں") +
+                      "</a>"
+                    : ""),
+              );
+            })
+            .join("") +
+          section(
+            "<small>" +
+              tr("With love and gratitude", "محبت اور شکریہ کے ساتھ") +
+              "</small><h2>" +
+              names +
+              "</h2><p>" +
+              tr(
+                "Your presence and prayers will make our celebration complete.",
+                "آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔",
+              ) +
+              "</p>" +
+              (d.phone
+                ? '<a target="_blank" href="https://wa.me/' +
+                  d.phone.replace(/\D/g, "").replace(/^0/, "92") +
+                  "?text=" +
+                  encodeURIComponent(
+                    "Assalam-o-Alaikum! " +
+                      d.who +
+                      " — RSVP for " +
+                      d.g +
+                      " & " +
+                      d.b +
+                      "\nAttending events: \nGuests: ",
+                  ) +
+                  '">' +
+                  tr("RSVP on WhatsApp", "واٹس ایپ پر جواب دیں") +
+                  "</a>"
+                : "") +
+              "",
+          );
+        $("#seal").onclick = () =>
+          $("section").scrollIntoView({ behavior: "smooth" });
+        document.querySelectorAll(".reveal").forEach((el) => {
+          el.nextElementSibling.hidden = true;
+          el.onclick = el.onpointermove = (ev) => {
+            if (ev.type === "click" || ev.buttons) {
+              el.nextElementSibling.hidden = false;
+              el.remove();
+            }
+          };
+        });
+        clearInterval(timer);
+        let dates = events
+          .filter((e) => e.date)
+          .map((e) =>
+            Date.parse(e.date + "T" + (e.time || "00:00") + ":00+05:00"),
+          )
+          .sort((a, b) => a - b);
+        function tick() {
+          let t = Math.floor(
+            (dates.find((x) => x > Date.now()) - Date.now()) / 1000,
+          );
+          $("#clock").innerHTML =
+            t >= 0
+              ? "<hr><small>" +
+                tr("Until the next celebration", "تقریب میں باقی وقت") +
+                '</small><span dir="ltr">' +
+                [
+                  Math.floor(t / 86400),
+                  Math.floor(t / 3600) % 24,
+                  Math.floor(t / 60) % 60,
+                  t % 60,
+                ]
+                  .map(
+                    (x, i) =>
+                      x +
+                      tr(
+                        ["d ", "h ", "m ", "s"][i],
+                        [" دن ", " گھنٹے ", " منٹ ", " سیکنڈ"][i],
+                      ),
+                  )
+                  .join("") +
+                "</span>"
+              : "";
+        }
+        tick();
+        timer = setInterval(tick, 1000);
+      }
+      $("#lang").onclick = () => {
+        d.u = !d.u;
+        render();
+      };
+      render();
+    </script>
+    <style>
+      @media screen {
+        #music {
+          position: fixed;
+          bottom: calc(16px + env(safe-area-inset-bottom));
+          right: 16px;
+          z-index: 15;
+          background: #fffcf2;
+          color: var(--wine);
+          border: 1px solid #c9a87d;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px;
+          box-shadow: 0 3px 15px #43281e24;
+        }
+        #music svg {
+          width: 22px;
+          height: 22px;
+          fill: currentColor;
+        }
+        #music[aria-pressed="true"] .slash,
+        #music span:empty {
+          display: none;
+        }
+      }
+      @media print {
+        #music {
+          display: none !important;
+        }
+      }
+    </style>
+    <audio id="song" preload="auto" autoplay loop>
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const song = document.getElementById("song");
+
+      window.addEventListener("load", function () {
+        song.play().catch(function () {
+          // Start music on the first user interaction
+          document.addEventListener(
+            "click",
+            function () {
+              song.play();
+            },
+            { once: true },
+          );
+        });
+      });
+    </script>
+    <button
+      type="button"
+      id="music"
+      aria-pressed="false"
+      aria-label="Play music"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5v12a3.6 3.6 0 1 0 2 3V9l9-2v8a3.6 3.6 0 1 0 2 3V2z" />
+        <path class="slash" d="M2 2L22 22" stroke="#fffcf2" stroke-width="5" />
+        <path
+          class="slash"
+          d="M2 2L22 22"
+          stroke="currentColor"
+          stroke-width="2.5"
+        /></svg
+      ><span></span>
+    </button>
+    <script>
+      (() => {
+        const audio = document.getElementById("song"),
+          button = document.getElementById("music");
+        let wanted = true,
+          blocked = false,
+          failed = false;
+        function paint() {
+          const on = !audio.paused && !failed,
+            urdu = document.documentElement.lang === "ur";
+          const label = failed
+            ? urdu
+              ? "دوبارہ کوشش کریں"
+              : "Retry music"
+            : on
+              ? urdu
+                ? "موسیقی بند کریں"
+                : "Pause music"
+              : urdu
+                ? "موسیقی چلائیں"
+                : "Play music";
+          button.setAttribute("aria-pressed", String(on));
+          button.setAttribute("aria-label", label);
+          button.title = label;
+          button.querySelector("span").textContent =
+            failed || (!on && wanted && blocked) ? label : "";
+        }
+        function start() {
+          wanted = true;
+          if (failed) {
+            failed = false;
+            audio.load();
+          }
+          audio.play().catch((err) => {
+            if (!wanted || !audio.paused) return;
+            blocked = true;
+            failed = err.name === "NotSupportedError";
+            paint();
+          });
+        }
+        audio.addEventListener("playing", () => {
+          blocked = failed = false;
+          paint();
+        });
+        audio.addEventListener("pause", paint);
+        audio.addEventListener("error", () => {
+          failed = true;
+          paint();
+        });
+        button.onclick = () => {
+          if (audio.paused || failed) start();
+          else {
+            wanted = false;
+            audio.pause();
+            paint();
+          }
+        };
+        document.addEventListener("click", (e) => {
+          if (!button.contains(e.target) && wanted && audio.paused && !failed)
+            start();
+          paint();
+        });
+        start();
+      })();
+    </script>
+  </body>
+</html>
