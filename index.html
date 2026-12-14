@@ -37,16 +37,37 @@
         filter: brightness(1.17);
       }
       nav {
-        position: absolute;
-        top: 15px;
-        right: 14px;
+        position: fixed;
+        display: flex;
+        direction: ltr;
+        align-items: center;
+        gap: 16px;
+        top: calc(26px + env(safe-area-inset-top, 0px));
+        right: calc(26px + env(safe-area-inset-right, 0px));
         z-index: 3;
       }
       nav button {
+        height: 44px;
+        margin: 0;
         background: #fffcf2;
         color: var(--wine);
         border: 1px solid #c9a87d;
-        padding: 10px 16px;
+        padding: 0 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.3;
+        box-sizing: border-box;
+        flex: none;
+        white-space: nowrap;
+      }
+      #lang {
+        min-width: 94px;
+        font: 600 16px/1.35 Arial, sans-serif;
+      }
+      html[lang="en"] #lang {
+        font-family: "Noto Naskh Arabic", "Segoe UI", sans-serif;
+        font-size: 18px;
       }
       header,
       section {
@@ -367,7 +388,25 @@
         ]
       }
     </script>
-    <nav><button id="lang">اردو</button></nav>
+    <nav>
+    <button
+      type="button"
+      id="music"
+      aria-pressed="false"
+      aria-label="Play music"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5v12a3.6 3.6 0 1 0 2 3V9l9-2v8a3.6 3.6 0 1 0 2 3V2z" />
+        <path class="slash" d="M2 2L22 22" stroke="#fffcf2" stroke-width="5" />
+        <path
+          class="slash"
+          d="M2 2L22 22"
+          stroke="currentColor"
+          stroke-width="2.5"
+        /></svg
+      ><span></span>
+    </button>
+    <button id="lang">اردو</button></nav>
     <main></main>
     <dialog id="panel"></dialog>
     <script>
@@ -648,17 +687,15 @@
     <style>
       @media screen {
         #music {
-          position: fixed;
-          bottom: calc(16px + env(safe-area-inset-bottom));
-          right: 16px;
-          z-index: 15;
+          width: 44px;
+          justify-content: center;
+          border-radius: 50%;
           background: #fffcf2;
           color: var(--wine);
           border: 1px solid #c9a87d;
           display: flex;
           align-items: center;
-          gap: 8px;
-          padding: 12px;
+          padding: 0;
           box-shadow: 0 3px 15px #43281e24;
         }
         #music svg {
@@ -667,7 +704,7 @@
           fill: currentColor;
         }
         #music[aria-pressed="true"] .slash,
-        #music span:empty {
+        #music span {
           display: none;
         }
       }
@@ -697,23 +734,7 @@
         });
       });
     </script>
-    <button
-      type="button"
-      id="music"
-      aria-pressed="false"
-      aria-label="Play music"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 5v12a3.6 3.6 0 1 0 2 3V9l9-2v8a3.6 3.6 0 1 0 2 3V2z" />
-        <path class="slash" d="M2 2L22 22" stroke="#fffcf2" stroke-width="5" />
-        <path
-          class="slash"
-          d="M2 2L22 22"
-          stroke="currentColor"
-          stroke-width="2.5"
-        /></svg
-      ><span></span>
-    </button>
+
     <script>
       (() => {
         const audio = document.getElementById("song"),
